@@ -1,20 +1,21 @@
 import { IMAGE_CDN_URL } from "../utils/constant";
 
-const RestaurantCard = (props) => {
-    console.log(props);
-    //destructuring the props object to extract restaurant data
-    //we can use optional chaining to avoid errors if the props object is undefined or null
+const RestaurantCard = ({ resdata }) => {
+  const { name, cuisines, avgRating, cloudinaryImageId, costForTwo } = resdata?.info || {};
 
-    const {resdata} = props;
-    const {name, cuisine, rating} = resdata || {default: {name: "N/A", cuisine: "N/A", rating: "N/A"}};
-    return(
-        <div className="restaurant-card">
-            <img className="restaurant-image" src={IMAGE_CDN_URL} alt="restaurant" />
-            <h3 className="restaurant-name">{name}</h3>
-            <p className="restaurant-cuisine">{cuisine}</p>
-            <p className="restaurant-rating">Rating: {rating}</p>
-        </div>
-    )
-}
+  return (
+    <div className="restaurant-card">
+      <img
+        className="restaurant-image"
+        src={IMAGE_CDN_URL + cloudinaryImageId}
+        alt={name}
+      />
+      <h3 className="restaurant-name">{name}</h3>
+      <p className="restaurant-cuisine">{cuisines?.join(", ")}</p>
+      <p className="restaurant-rating">Rating: {avgRating}</p>
+      <p>{costForTwo}</p>
+    </div>
+  );
+};
 
 export default RestaurantCard;
