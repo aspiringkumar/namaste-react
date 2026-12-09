@@ -3,3 +3,5 @@ export const IMAGE_CDN_URL ="https://media-assets.swiggy.com/swiggy/image/upload
 // used named export to export multiple constants from a single file. 
 // This allows us to import only the constants we need in other files, rather than importing the entire file. 
 // This can help reduce the size of our code and improve performance.
+
+export const FETCH_MENU_URL = "https://namastedev.com/api/v1/listRestaurantMenu/";

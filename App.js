@@ -8,6 +8,7 @@ import About from "./src/components/About";
 import Contact from "./src/components/Contact";
 import Error from "./src/components/Error";
 import Cart from "./src/components/Cart";
+import RestaurantMenu from "./src/components/RestaurantMenu";
 import { createBrowserRouter, RouterProvider, Outlet } from "react-router-dom";
 
 
@@ -45,6 +46,11 @@ const appRouter = createBrowserRouter([
     {
         path: "/cart",
         element: <Cart />,
+        errorElement: <Error />,
+    },
+    {
+        path: "/restaurant/:id",
+        element: <RestaurantMenu />,
         errorElement: <Error />,
     }
         ]

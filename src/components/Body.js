@@ -1,6 +1,7 @@
 import RestaurantCard from "./RestaurantCard";
 import { useState, useEffect } from "react";
 import Shimmer from "./shimmer";
+import { Link } from "react-router-dom";
 
 const Body = () => {
   const [allRestaurants, setAllRestaurants] = useState([]);
@@ -24,8 +25,16 @@ const Body = () => {
           (c) => c?.card?.card?.gridElements?.infoWithStyle?.restaurants
         )?.card?.card?.gridElements?.infoWithStyle?.restaurants || [];
 
-      setAllRestaurants(list);
-      setRestaurants(list);
+        // remove Spice Kingdom
+    const cleanList = list.filter(
+      (r) => r?.info?.name?.toLowerCase() !== "spice kingdom"
+    );
+
+    setAllRestaurants(cleanList);
+    setRestaurants(cleanList);
+    
+     // setAllRestaurants(list);
+     // setRestaurants(list);
     } catch (err) {
       console.error("Failed to fetch restaurants", err);
     }
@@ -56,7 +65,9 @@ const Body = () => {
 
       <div className="restaurant-list">
         {restaurants.map((restaurant) => (
-          <RestaurantCard key={restaurant.info.id} resdata={restaurant} />
+          <Link key={restaurant.info.id} to={`/restaurant/${restaurant.info.id}`}>
+            <RestaurantCard resdata={restaurant} />
+          </Link>
         ))}
       </div>
     </div>
