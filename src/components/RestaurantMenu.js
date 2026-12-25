@@ -1,15 +1,20 @@
 import { useEffect, useState } from "react";
 import Shimmer from "./shimmer";
 import { useParams } from "react-router-dom";
-import { FETCH_MENU_URL } from "../utils/constant";     
+//import { FETCH_MENU_URL } from "../utils/constant";     
+import useRestaurantMenu from "../utils/useRestaurantMenu";
 
 const RestaurantMenu = () => {
-  const [menuData, setMenuData] = useState(null);
-    const { id } = useParams(); // Get the restaurant ID from the URL parameters
+  //const [menuData, setMenuData] = useState(null);
+   
+  const { id } = useParams(); // Get the restaurant ID from the URL parameters
 
     console.log("Restaurant ID:", id); // Log the restaurant ID to the console
 
-  useEffect(() => {
+      const menuData = useRestaurantMenu(id); // Use the custom hook to fetch menu data
+
+
+ /* useEffect(() => {
     fetchMenu();
   }, []);
 
@@ -23,7 +28,7 @@ const RestaurantMenu = () => {
     } catch (error) {
       console.error("Error fetching restaurant menu:", error);
     }
-  };
+  };*/
 
   if (menuData === null) return <Shimmer />;
 

@@ -37,3 +37,11 @@ react concepts
  ![alt text](image-2.png)
  in this image you can have the idea of lifecycle of classcoponents
  how they are mounted , updated and unmounted.
+
+//lazy loadind , chunking and code splitting is a technique in react to load the component only when it is needed. 
+// It helps to reduce the initial load time of the application and improve the performance of the application. 
+// It is also known as code splitting or lazy loading. 
+// It is a technique to split the code into smaller chunks and load them only when they are needed. 
+// It is a technique to load the component only when it is needed. 
+// It helps to reduce the initial load time of the application and improve the performance of the application.
+//  It is also known as code splitting or lazy loading. It is a technique to split the code into smaller chunks and load them only when they are needed.

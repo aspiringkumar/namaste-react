@@ -1,5 +1,5 @@
 
-import React from "react";
+import React ,{lazy , Suspense} from "react";
 import ReactDOM from "react-dom/client";
 import Header from "./src/components/Header";
 import Body from "./src/components/Body";
@@ -10,7 +10,13 @@ import Error from "./src/components/Error";
 import Cart from "./src/components/Cart";
 import RestaurantMenu from "./src/components/RestaurantMenu";
 import { createBrowserRouter, RouterProvider, Outlet } from "react-router-dom";
+import { lazy } from "react";
+//import Grocery from "./src/components/Grocery";
 
+// Lazy load the Grocery component
+// added Fallback to Suspense for better user experience while loading the component
+
+const Grocery = lazy(() => import("./src/components/Grocery"));
 
  const AppLayout = () => {
     return(
@@ -51,6 +57,11 @@ const appRouter = createBrowserRouter([
     {
         path: "/restaurant/:id",
         element: <RestaurantMenu />,
+        errorElement: <Error />,
+    },
+    {
+        path: "/grocery",
+        element: <Suspense fallback="Loading..."><Grocery /></Suspense>,
         errorElement: <Error />,
     }
         ]
